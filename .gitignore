@@ -1,0 +1,5 @@
+# GHC environment files
+.ghc.environment.*
+
+# Puzzle inputs (not to be shared publicly)
+#inputs/
