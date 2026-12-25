@@ -4,25 +4,17 @@
 module Day3 where
 import Data.Map(Map)
 import qualified Data.Map as Map
-import Data.Foldable1 (foldl1', foldr1')
-import Debug.Trace (traceShow)
-import Data.List
 
 type Maps = (Map Int [Int], Map Int [Int])
 
-enumerate :: [[a]] -> [[(a, Int, Int)]]
-enumerate xs = undefined
 
---cursed solution dont read
 main :: IO()
 main = do
     input <- readFile "inputs/day3.txt"
     let zipped = zipWith (\ i row -> (i, zip ([0 .. ] :: [Int]) row)) ([0..]::[Int]) (lines input)
     let side = length $ lines input
-    let side2 = length $ head (lines input)
-
     print $ "p1: " ++ show ( solve (createMap zipped) side)
-    --p2 in da3p2.hs
+    --p2 in day3p2.hs
 
 solve :: Maps ->Int -> Int
 solve maps side = length $ filter ((0 /=) . length ) $ concat $ sqs

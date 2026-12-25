@@ -1,15 +1,9 @@
 module Day6 where
 import Data.Map (Map)
 import qualified Data.Map as Map
-import Data.List.Split
 import qualified Data.List.Split as L
-import Debug.Trace (traceShow, traceShowId)
 import Data.List
 import Data.Maybe
-import Data.Graph (graphFromEdges)
-import Control.Arrow (ArrowChoice(right))
-import qualified Data.IntMap as M
-import GHC.Generics (Generic(from))
 
 type AdjM = Map Int [Int]
 type Lights = Map (Int, Int) Int
@@ -21,10 +15,8 @@ main = do
     let side= round $ sqrt $ fromIntegral $ length $ Map.keys adjM
     let mid = side `div` 2
     let res = foldl (addDepth adjM) (buildOuter adjM) [1..mid]
-    print $ Map.lookup (mid,mid) res    
-    print $ p2 adjM
-
-
+    print $ "p1: " ++ show (Map.lookup (mid,mid) res)
+    print $ "p2: " ++ show (p2 adjM)
 
 
 createMap :: [String] -> AdjM
@@ -110,9 +102,6 @@ beforeU :: (Int,Int) -> (Int,Int)
 beforeU (sideLenMinus,0) = (sideLenMinus -1,0)
 beforeU (a,b) = (a, b-1)
 
-buildFull :: AdjM -> Lights
-buildFull am = buildInnerAll am $ buildOuterFull am $ buildOuter am
-
 buildInnerAll:: AdjM -> Lights -> Lights
 buildInnerAll am lights = foldl (buildInnerRow am) lights [1..sideLenMinus-1] 
 
@@ -128,10 +117,6 @@ buildInnerPos am lights (row, col) = Map.insert (row,col) share lights
         Just leftS = Map.lookup left am
         Just before = Map.lookup (row-1, col-1) lights
         (share:_):_ =  filter (notElem before ) $ filter ((==2). length) $ group $ sort (aboveS ++ leftS)
-        --Just shareS = Map.lookup share am
-        --right:under:_ = filter (\x -> x/=above && x/= left) shareS
-        --added =  Map.fromList [((depth, depth), share), ((depth, depth +1), right), ((depth+1, depth),under)]
-
 
 buildRow :: AdjM -> Lights -> ((Int, Int) -> (Int,Int)) -> (Int -> (Int, Int)) ->Lights
 buildRow am lights fback fpos= foldl (addHorizontal am fback) lights (map fpos[1..sideLen -1])

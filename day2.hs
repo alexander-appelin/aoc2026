@@ -1,9 +1,5 @@
-module Day1RR where
-import Data.Map (Map)
+module Day2 where
 import Data.List(sortBy)
-import qualified Data.List as L
-import qualified Data.Map as Map
-import Debug.Trace (traceShow)
 import Data.Ord (comparing)
 
 
